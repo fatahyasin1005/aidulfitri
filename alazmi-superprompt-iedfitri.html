@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Generator Ucapan Idul Fitri</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:Poppins;
+margin:0;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+min-height:100vh;
+display:flex;
+justify-content:center;
+}
+
+.container{
+width:100%;
+max-width:500px;
+padding:20px;
+}
+
+.title{
+color:white;
+text-align:center;
+font-size:22px;
+font-weight:600;
+margin-bottom:15px;
+}
+
+.card{
+background:white;
+border-radius:16px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+margin-bottom:20px;
+}
+
+label{
+font-weight:600;
+font-size:14px;
+margin-top:10px;
+display:block;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+margin-top:6px;
+border-radius:10px;
+border:1px solid #ddd;
+font-size:14px;
+font-family:Poppins;
+box-sizing:border-box;
+}
+
+textarea{
+height:130px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+background:#27ae60;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e8449;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.hidden{
+display:none;
+}
+
+.section{
+margin-top:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">✨ AI Super Prompt Idul Fitri 1447H by Alazmi Media Utama ✨</div>
+
+<!-- LOGIN -->
+
+<div class="card" id="loginBox">
+
+<label>Username</label> <input id="user">
+
+<label>Password</label> <input id="pass" type="password">
+
+<button onclick="login()">Masuk</button>
+
+</div>
+
+<!-- APP -->
+
+<div class="card hidden" id="appBox">
+
+<label>Nama Pengirim</label> <input id="nama" placeholder="Contoh: Keluarga Ahmad">
+
+<label>Mode Foto</label>
+
+<select id="mode">
+<option>Foto Sendiri</option>
+<option>Couple</option>
+<option>Keluarga</option>
+<option>Anak-anak</option>
+</select>
+
+<label>Jumlah Orang</label> <select id="jumlah"></select>
+
+<label>Tema Idul Fitri</label>
+
+<select id="tema">
+
+<option>Masjid Megah Timur Tengah</option>
+<option>Ketupat Nusantara</option>
+<option>Ramadhan Lantern Night</option>
+<option>Islamic Gold Luxury</option>
+<option>Minimalist White Mosque</option>
+<option>Masjid Nabawi Inspired</option>
+<option>Masjidil Haram Style</option>
+<option>Islamic Garden</option>
+<option>Moonlight Ramadan</option>
+<option>Classic Green Eid</option>
+<option>Golden Crescent Moon</option>
+<option>Ketupat Festival</option>
+<option>Elegant Islamic Pattern</option>
+<option>Arabian Palace</option>
+<option>Modern Islamic Minimal</option>
+<option>Islamic Watercolor</option>
+<option>Pastel Eid Theme</option>
+<option>Kids Eid Theme</option>
+<option>Family Gathering Eid</option>
+<option>Ramadan Lantern Street</option>
+
+</select>
+
+<label>Skala Gambar</label>
+
+<select id="ratio">
+<option value="1:1">1:1 Instagram Feed</option>
+<option value="4:5">4:5 Instagram Post</option>
+<option value="9:16">9:16 Story / Reels</option>
+<option value="16:9">16:9 Banner</option>
+<option value="3:4">3:4 Poster</option>
+<option value="2:3">2:3 Photo Print</option>
+</select>
+
+<label>Gaya Foto</label>
+
+<select id="gayaFoto">
+<option>Photorealistic</option>
+<option>Cinematic Portrait</option>
+<option>Studio Photography</option>
+<option>Luxury Editorial</option>
+<option>Disney Pixar Style</option>
+<option>3D Cartoon Style</option>
+</select>
+
+<label>Pakaian</label>
+
+<select id="pakaian">
+<option>Baju Muslim Elegan</option>
+<option>Koko Putih Minimalis</option>
+<option>Gamis Keluarga Serasi</option>
+<option>Batik Lebaran</option>
+<option>Thobe Arab Modern</option>
+<option>Busana Pastel Modern</option>
+</select>
+
+<label>Pose</label>
+
+<select id="pose">
+<option>Berdiri Formal</option>
+<option>Duduk Santai</option>
+<option>Keluarga Berjejer</option>
+<option>Pelukan Keluarga</option>
+<option>Anak Bermain Ketupat</option>
+</select>
+
+<label>Lighting / Mood</label>
+
+<select id="lighting">
+<option>Soft Ramadan Lighting</option>
+<option>Golden Hour</option>
+<option>Luxury Studio Light</option>
+<option>Warm Eid Glow</option>
+<option>Night Lantern Light</option>
+</select>
+
+<button onclick="generateAll()">Generate Semua</button>
+
+<div class="section">
+
+<label>Prompt Gemini</label>
+
+<textarea id="prompt"></textarea>
+
+<div class="grid">
+<button onclick="copyText('prompt')">Copy</button>
+<button onclick="clearText('prompt')">Clear</button>
+</div>
+
+</div>
+
+<div class="section">
+
+<label>Ucapan WhatsApp</label>
+
+<textarea id="wa"></textarea>
+
+<div class="grid">
+<button onclick="copyText('wa')">Copy</button>
+<button onclick="shareWA()">Share WA</button>
+</div>
+
+</div>
+
+<div class="section">
+
+<label>Caption Instagram</label>
+
+<textarea id="caption"></textarea>
+
+</div>
+
+<div class="section">
+
+<label>Hashtag Viral</label>
+
+<textarea id="hashtag"></textarea>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+let u=document.getElementById("user").value
+let p=document.getElementById("pass").value
+
+if(u=="bismillah" && p=="alhamdulillah"){
+
+document.getElementById("loginBox").classList.add("hidden")
+document.getElementById("appBox").classList.remove("hidden")
+
+initJumlah()
+
+}else{
+
+alert("Login salah")
+
+}
+
+}
+
+function initJumlah(){
+document.getElementById("jumlah").innerHTML="<option>1</option>"
+}
+
+document.getElementById("mode").addEventListener("change",function(){
+
+let mode=this.value
+let jumlah=document.getElementById("jumlah")
+jumlah.innerHTML=""
+
+if(mode=="Foto Sendiri"){
+jumlah.innerHTML="<option>1</option>"
+}
+
+else if(mode=="Couple"){
+jumlah.innerHTML="<option>2</option>"
+}
+
+else if(mode=="Keluarga"){
+for(let i=2;i<=8;i++){
+jumlah.innerHTML+=`<option>${i}</option>`
+}
+}
+
+else if(mode=="Anak-anak"){
+for(let i=1;i<=8;i++){
+jumlah.innerHTML+=`<option>${i}</option>`
+}
+}
+
+})
+
+function generateAll(){
+
+let nama=document.getElementById("nama").value
+let mode=document.getElementById("mode").value
+let jumlah=document.getElementById("jumlah").value
+let tema=document.getElementById("tema").value
+let ratio=document.getElementById("ratio").value
+let gaya=document.getElementById("gayaFoto").value
+let pakaian=document.getElementById("pakaian").value
+let pose=document.getElementById("pose").value
+let lighting=document.getElementById("lighting").value
+
+let prompt=`Create a high quality Eid al-Fitr greeting card design for 1447H / 2026.
+
+MAIN SCENE:
+The entire background and environment must follow this theme: ${tema}.
+Design the full environment based on the theme, not just decorations.
+
+SUBJECT:
+${mode}, total ${jumlah} people.
+
+Use the uploaded reference photo and keep the facial identity consistent.
+
+VISUAL STYLE:
+Photography style: ${gaya}
+Clothing: ${pakaian}
+Pose: ${pose}
+
+LIGHTING:
+${lighting}
+
+COMPOSITION:
+Place the people naturally inside the themed environment so they blend with the scene.
+
+The theme must control the background, architecture, lighting, ornaments and overall atmosphere.
+
+Aspect ratio: ${ratio}
+
+TEXT ON CARD:
+
+Selamat Hari Raya Idul Fitri 1447 H
+Mohon Maaf Lahir dan Batin
+
+Add the sender name at the bottom:
+${nama}
+
+Ultra realistic, cinematic composition, professional photography, detailed environment.`
+
+document.getElementById("prompt").value=prompt
+
+let ucapan=`🌙 Selamat Hari Raya Idul Fitri 1447 H
+
+تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ
+
+Taqabbalallahu minna wa minkum
+
+Minal aidzin wal faizin
+Mohon maaf lahir dan batin
+
+Salam dari
+${nama}`
+
+document.getElementById("wa").value=ucapan
+
+let caption=`Selamat Hari Raya Idul Fitri 1447H 🌙
+Mohon maaf lahir dan batin 🙏
+
+Salam hangat dari ${nama}`
+
+document.getElementById("caption").value=caption
+
+let hashtag=`#idulfitri
+#eidmubarak
+#lebaran2026
+#mohonmaaflahirdanbatin
+#eidvibes
+#ramadhan2026
+#eidgreetings`
+
+document.getElementById("hashtag").value=hashtag
+
+}
+
+function copyText(id){
+
+let text=document.getElementById(id)
+text.select()
+document.execCommand("copy")
+
+alert("Berhasil di copy")
+
+}
+
+function clearText(id){
+document.getElementById(id).value=""
+}
+
+function shareWA(){
+
+let text=document.getElementById("wa").value
+let url="https://wa.me/?text="+encodeURIComponent(text)
+
+window.open(url)
+
+}
+
+</script>
+
+</body>
+</html>
